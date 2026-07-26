@@ -1,24 +1,13 @@
-import { Router } from 'express';
-import { authMiddleware } from '../middleware/authMiddleware';
-import {
-  createOrganization,
-  listOrganizations,
-  getOrganization,
-  addMember,
-  removeMember,
-  switchOrganization,
-} from '../controllers/organization';
+/**
+ * @deprecated This file is deprecated and will be removed in a future version.
+ *
+ * The canonical implementation lives at:
+ * backend/src/routes/organizations.ts
+ *
+ * This wrapper re-exports from the canonical location for backward compatibility.
+ * Please update your imports to use the canonical location directly.
+ *
+ * See backend/docs/module-architecture.md for the migration plan.
+ */
 
-const router = Router();
-
-// All org routes require authentication
-router.use(authMiddleware);
-
-router.post('/', createOrganization);
-router.get('/', listOrganizations);
-router.post('/switch', switchOrganization);
-router.get('/:orgId', getOrganization);
-router.post('/:orgId/members', addMember);
-router.delete('/:orgId/members/:userId', removeMember);
-
-export default router;
+export { default } from '../../routes/organizations';

@@ -1,6 +1,6 @@
 import { healthRoutes } from './health';
 import { authRoutes } from './auth';
-import { organizationRoutes } from './organization';
+import { organizationRoutes, rolesRoutes } from './organization';
 import { webhookRoutes } from './webhook';
 import { analyticsRoutes } from './analytics';
 import socialYoutubeRoutes from './social/routes.youtube';
@@ -25,6 +25,7 @@ export function registerModules(app: any): void {
 
   // Organization module
   app.use('/api/organizations', organizationRoutes);
+  app.use('/api/roles', rolesRoutes);
 
   // Webhook module
   app.use('/api/webhooks', webhookRoutes);
